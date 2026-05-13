@@ -55,42 +55,13 @@ function shuffle(arr) {
     return a;
 }
 
-// Robust TTS that works on mobile
 function speak(text) {
-    // Clean text: remove (n), (v) annotations
-    const clean = text.replace(/\s*\([nv]\)\s*/g, '').trim();
-    if (!clean) return;
-
-    // Strategy 1: speechSynthesis (works on mobile when called from click handler)
     if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
-        
-        const trySpeak = () => {
-            const u = new SpeechSynthesisUtterance(clean);
-            u.lang = 'en-US';
-            u.rate = 0.85;
-            u.volume = 1;
-            u.pitch = 1;
-            // Pick best English voice
-            const voices = window.speechSynthesis.getVoices();
-            const enVoice = voices.find(v => v.lang === 'en-US') 
-                         || voices.find(v => v.lang.startsWith('en'));
-            if (enVoice) u.voice = enVoice;
-            window.speechSynthesis.speak(u);
-        };
-
-        const voices = window.speechSynthesis.getVoices();
-        if (voices.length > 0) {
-            trySpeak();
-        } else {
-            // Wait for voices to load then speak
-            window.speechSynthesis.onvoiceschanged = () => {
-                trySpeak();
-                window.speechSynthesis.onvoiceschanged = null;
-            };
-            // Also try immediately (some browsers load voices synchronously)
-            trySpeak();
-        }
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
     }
 }
 
@@ -142,10 +113,6 @@ document.getElementById('flashcard').addEventListener('keydown', function (e) {
         e.preventDefault();
         this.click();
     }
-});
-
-document.getElementById('btn-speak-card').addEventListener('click', () => {
-    speak(flashcardDeck[flashcardIndex].en);
 });
 
 document.getElementById('flashcard-prev').addEventListener('click', () => {
