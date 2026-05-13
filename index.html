@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ứng dụng học từ vựng tiếng Anh tương tác với flashcard, quiz và trò chơi nối từ">
+    <title>VocabMaster - Học Từ Vựng Tiếng Anh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="logo" id="logo">
+                <span class="logo-icon">📚</span>
+                <span class="logo-text">VocabMaster</span>
+            </div>
+            <nav class="nav" id="main-nav">
+                <button class="nav-btn active" data-mode="flashcard" id="nav-flashcard">
+                    <span class="nav-icon">🃏</span>
+                    <span class="nav-label">Flashcard</span>
+                </button>
+                <button class="nav-btn" data-mode="quiz" id="nav-quiz">
+                    <span class="nav-icon">❓</span>
+                    <span class="nav-label">Quiz</span>
+                </button>
+                <button class="nav-btn" data-mode="match" id="nav-match">
+                    <span class="nav-icon">🔗</span>
+                    <span class="nav-label">Nối từ</span>
+                </button>
+                <button class="nav-btn" data-mode="wordlist" id="nav-wordlist">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-label">Danh sách</span>
+                </button>
+            </nav>
+            <div class="stats-badge" id="stats-badge">
+                <span class="stats-icon">🏆</span>
+                <span class="stats-text" id="score-display">0 điểm</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+
+        <!-- ===================== FLASHCARD MODE ===================== -->
+        <section class="mode-section active" id="flashcard-section">
+            <div class="section-header">
+                <h1 class="section-title">Học với Flashcard</h1>
+                <p class="section-subtitle">Nhấn vào thẻ để lật xem nghĩa tiếng Việt</p>
+            </div>
+
+            <div class="flashcard-container" id="flashcard-container">
+                <div class="flashcard-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="flashcard-progress-fill"></div>
+                    </div>
+                    <span class="progress-text" id="flashcard-progress-text">1 / 30</span>
+                </div>
+
+                <div class="flashcard-wrapper">
+                    <button class="flashcard-nav-btn flashcard-prev" id="flashcard-prev" aria-label="Previous card">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+
+                    <div class="flashcard" id="flashcard" tabindex="0">
+                        <div class="flashcard-inner" id="flashcard-inner">
+                            <div class="flashcard-front">
+                                <span class="card-label">English</span>
+                                <span class="card-word" id="card-english"></span>
+                                <span class="card-hint">Nhấn để lật</span>
+                            </div>
+                            <div class="flashcard-back">
+                                <span class="card-label">Tiếng Việt</span>
+                                <span class="card-word" id="card-vietnamese"></span>
+                                <span class="card-hint">Nhấn để lật lại</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="flashcard-nav-btn flashcard-next" id="flashcard-next" aria-label="Next card">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+
+                <div class="flashcard-actions">
+                    <button class="action-btn btn-know" id="btn-know">
+                        <span>✅</span> Đã biết
+                    </button>
+                    <button class="action-btn btn-shuffle" id="btn-shuffle">
+                        <span>🔀</span> Xáo trộn
+                    </button>
+                    <button class="action-btn btn-learning" id="btn-learning">
+                        <span>📖</span> Đang học
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== QUIZ MODE ===================== -->
+        <section class="mode-section" id="quiz-section">
+            <div class="section-header">
+                <h1 class="section-title">Kiểm Tra Từ Vựng</h1>
+                <p class="section-subtitle">Chọn đáp án đúng cho mỗi từ</p>
+            </div>
+
+            <div class="quiz-container" id="quiz-container">
+                <div class="quiz-stats">
+                    <div class="quiz-stat" id="quiz-question-num">
+                        <span class="stat-label">Câu hỏi</span>
+                        <span class="stat-value" id="quiz-current">1/10</span>
+                    </div>
+                    <div class="quiz-stat">
+                        <span class="stat-label">Đúng</span>
+                        <span class="stat-value quiz-correct" id="quiz-correct">0</span>
+                    </div>
+                    <div class="quiz-stat">
+                        <span class="stat-label">Sai</span>
+                        <span class="stat-value quiz-wrong" id="quiz-wrong">0</span>
+                    </div>
+                </div>
+
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quiz-progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="quiz-card" id="quiz-card">
+                    <div class="quiz-question-type" id="quiz-direction">Nghĩa tiếng Việt của từ:</div>
+                    <div class="quiz-question" id="quiz-question">fence</div>
+                    <div class="quiz-options" id="quiz-options">
+                        <!-- Options will be generated by JS -->
+                    </div>
+                </div>
+
+                <div class="quiz-result hidden" id="quiz-result">
+                    <div class="result-icon" id="result-icon">🎉</div>
+                    <div class="result-title" id="result-title">Xuất sắc!</div>
+                    <div class="result-score" id="result-score">10/10</div>
+                    <div class="result-message" id="result-message">Bạn đã thuộc hết từ vựng!</div>
+                    <button class="btn-primary" id="btn-restart-quiz">Làm lại Quiz</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== MATCH MODE ===================== -->
+        <section class="mode-section" id="match-section">
+            <div class="section-header">
+                <h1 class="section-title">Nối Từ</h1>
+                <p class="section-subtitle">Nối từ tiếng Anh với nghĩa tiếng Việt tương ứng</p>
+            </div>
+
+            <div class="match-container" id="match-container">
+                <div class="match-stats">
+                    <div class="match-timer">
+                        <span class="timer-icon">⏱️</span>
+                        <span class="timer-value" id="match-timer">0:00</span>
+                    </div>
+                    <div class="match-pairs">
+                        <span class="pairs-text">Đã nối: </span>
+                        <span id="match-pairs-count">0</span>/<span id="match-pairs-total">8</span>
+                    </div>
+                </div>
+
+                <div class="match-grid" id="match-grid">
+                    <!-- Match cards generated by JS -->
+                </div>
+
+                <div class="match-complete hidden" id="match-complete">
+                    <div class="result-icon">🏆</div>
+                    <div class="result-title">Hoàn thành!</div>
+                    <div class="result-score" id="match-final-time">0:00</div>
+                    <button class="btn-primary" id="btn-restart-match">Chơi lại</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== WORD LIST MODE ===================== -->
+        <section class="mode-section" id="wordlist-section">
+            <div class="section-header">
+                <h1 class="section-title">Danh Sách Từ Vựng</h1>
+                <p class="section-subtitle">Tất cả 30 từ vựng để ôn tập</p>
+            </div>
+
+            <div class="wordlist-controls">
+                <div class="search-box" id="search-box">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" class="search-input" id="search-input" placeholder="Tìm kiếm từ vựng...">
+                </div>
+            </div>
+
+            <div class="wordlist-grid" id="wordlist-grid">
+                <!-- Word cards generated by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Audio feedback (hidden) -->
+    <audio id="audio-correct" preload="auto">
+        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=" type="audio/wav">
+    </audio>
+    <audio id="audio-wrong" preload="auto">
+        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
