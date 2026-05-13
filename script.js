@@ -55,13 +55,52 @@ function shuffle(arr) {
     return a;
 }
 
-function speak(text) {
+// Mobile-friendly speak: init on first user tap & handle voice loading
+let speechReady = false;
+
+function initSpeech() {
+    if (speechReady) return;
     if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
+        // Dummy speak to unlock audio on iOS/Android
+        const dummy = new SpeechSynthesisUtterance('');
+        dummy.volume = 0;
+        window.speechSynthesis.speak(dummy);
+        speechReady = true;
+    }
+}
+
+// Unlock speech on first user interaction (tap/click)
+document.addEventListener('click', initSpeech, { once: true });
+document.addEventListener('touchstart', initSpeech, { once: true });
+
+function speak(text) {
+    if (!('speechSynthesis' in window)) return;
+    // Clean text: remove (n), (v) annotations
+    const clean = text.replace(/\s*\([nv]\)\s*/g, '');
+    window.speechSynthesis.cancel();
+
+    const doSpeak = () => {
+        const u = new SpeechSynthesisUtterance(clean);
         u.lang = 'en-US';
         u.rate = 0.85;
+        u.volume = 1;
+        // Try to pick a good English voice
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang.startsWith('en'));
+        if (enVoice) u.voice = enVoice;
         window.speechSynthesis.speak(u);
+    };
+
+    // Voices may not be loaded yet on some browsers
+    if (window.speechSynthesis.getVoices().length > 0) {
+        doSpeak();
+    } else {
+        window.speechSynthesis.onvoiceschanged = () => {
+            doSpeak();
+            window.speechSynthesis.onvoiceschanged = null;
+        };
+        // Fallback: try anyway after short delay
+        setTimeout(doSpeak, 100);
     }
 }
 
@@ -113,6 +152,10 @@ document.getElementById('flashcard').addEventListener('keydown', function (e) {
         e.preventDefault();
         this.click();
     }
+});
+
+document.getElementById('btn-speak-card').addEventListener('click', () => {
+    speak(flashcardDeck[flashcardIndex].en);
 });
 
 document.getElementById('flashcard-prev').addEventListener('click', () => {
