@@ -784,6 +784,8 @@ body {
     .match-grid { grid-template-columns: repeat(2, 1fr); }
     .flashcard-wrapper { gap: 10px; }
     .wordlist-grid { grid-template-columns: 1fr; }
+    .flashcard-speak { display: none; }
+    .speak-btn { display: none !important; }
 }
 
 @media (max-width: 480px) {
