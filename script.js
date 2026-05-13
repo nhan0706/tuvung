@@ -55,35 +55,43 @@ function shuffle(arr) {
     return a;
 }
 
-// Audio player for TTS
-let currentAudio = null;
-
+// Robust TTS that works on mobile
 function speak(text) {
     // Clean text: remove (n), (v) annotations
     const clean = text.replace(/\s*\([nv]\)\s*/g, '').trim();
     if (!clean) return;
 
-    // Stop any currently playing audio
-    if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
-    }
-
-    // Use Google Translate TTS - works on all devices
-    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=' + encodeURIComponent(clean);
-    const audio = new Audio(url);
-    audio.volume = 1;
-    currentAudio = audio;
-    audio.play().catch(() => {
-        // If Google TTS fails, fallback to speechSynthesis
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
+    // Strategy 1: speechSynthesis (works on mobile when called from click handler)
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        
+        const trySpeak = () => {
             const u = new SpeechSynthesisUtterance(clean);
             u.lang = 'en-US';
             u.rate = 0.85;
+            u.volume = 1;
+            u.pitch = 1;
+            // Pick best English voice
+            const voices = window.speechSynthesis.getVoices();
+            const enVoice = voices.find(v => v.lang === 'en-US') 
+                         || voices.find(v => v.lang.startsWith('en'));
+            if (enVoice) u.voice = enVoice;
             window.speechSynthesis.speak(u);
+        };
+
+        const voices = window.speechSynthesis.getVoices();
+        if (voices.length > 0) {
+            trySpeak();
+        } else {
+            // Wait for voices to load then speak
+            window.speechSynthesis.onvoiceschanged = () => {
+                trySpeak();
+                window.speechSynthesis.onvoiceschanged = null;
+            };
+            // Also try immediately (some browsers load voices synchronously)
+            trySpeak();
         }
-    });
+    }
 }
 
 function updateScore(pts) {
