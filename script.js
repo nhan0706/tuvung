@@ -1,36 +1,89 @@
 // ==================== VOCABULARY DATA ====================
-const vocabulary = [
-    { en: "fence", vi: "hàng rào" },
-    { en: "wear", vi: "mặc, đeo, mang" },
-    { en: "arrange", vi: "sắp xếp" },
-    { en: "shovel", vi: "cái xẻng" },
-    { en: "water", vi: "tưới" },
-    { en: "gloves", vi: "găng tay" },
-    { en: "polish", vi: "đánh bóng" },
-    { en: "display", vi: "trưng bày" },
-    { en: "try on", vi: "thử đồ" },
-    { en: "pair", vi: "đôi" },
-    { en: "boots", vi: "ủng" },
-    { en: "type", vi: "đánh máy" },
-    { en: "review", vi: "xem xét, đọc, tìm hiểu" },
-    { en: "put on", vi: "mặc vào, đeo vào" },
-    { en: "glasses", vi: "kính" },
-    { en: "fix", vi: "sửa" },
-    { en: "sign (n)", vi: "dấu hiệu" },
-    { en: "sign (v)", vi: "ra hiệu / ký" },
-    { en: "stare", vi: "nhìn chằm chằm" },
-    { en: "load", vi: "sắp xếp" },
-    { en: "package", vi: "gói hàng" },
-    { en: "carry", vi: "mang vác" },
-    { en: "tray", vi: "cái khay" },
-    { en: "presentation", vi: "bài thuyết trình" },
-    { en: "apron", vi: "tạp dề" },
-    { en: "chop", vi: "chặt" },
-    { en: "boil", vi: "đun sôi" },
-    { en: "stove", vi: "lò, bếp" },
-    { en: "scenery", vi: "cảnh" },
-    { en: "lean against", vi: "dựa vào" }
-];
+const vocabularySets = {
+    topic1: [
+        { en: "fence", vi: "hàng rào" },
+        { en: "wear", vi: "mặc, đeo, mang" },
+        { en: "arrange", vi: "sắp xếp" },
+        { en: "shovel", vi: "cái xẻng" },
+        { en: "water", vi: "tưới" },
+        { en: "gloves", vi: "găng tay" },
+        { en: "polish", vi: "đánh bóng" },
+        { en: "display", vi: "trưng bày" },
+        { en: "try on", vi: "thử đồ" },
+        { en: "pair", vi: "đôi" },
+        { en: "boots", vi: "ủng" },
+        { en: "type", vi: "đánh máy" },
+        { en: "review", vi: "xem xét, đọc, tìm hiểu" },
+        { en: "put on", vi: "mặc vào, đeo vào" },
+        { en: "glasses", vi: "kính" },
+        { en: "fix", vi: "sửa" },
+        { en: "sign (n)", vi: "dấu hiệu" },
+        { en: "sign (v)", vi: "ra hiệu / ký" },
+        { en: "stare", vi: "nhìn chằm chằm" },
+        { en: "load", vi: "sắp xếp" },
+        { en: "package", vi: "gói hàng" },
+        { en: "carry", vi: "mang vác" },
+        { en: "tray", vi: "cái khay" },
+        { en: "presentation", vi: "bài thuyết trình" },
+        { en: "apron", vi: "tạp dề" },
+        { en: "chop", vi: "chặt" },
+        { en: "boil", vi: "đun sôi" },
+        { en: "stove", vi: "lò, bếp" },
+        { en: "scenery", vi: "cảnh" },
+        { en: "lean against", vi: "dựa vào" }
+    ],
+    topic2: [
+        { en: "board (v)", vi: "lên xuống phương tiện giao thông" },
+        { en: "subway", vi: "tàu điện" },
+        { en: "platform", vi: "chỗ đợi tàu" },
+        { en: "equipment", vi: "thiết bị" },
+        { en: "safety helmet", vi: "mũ bảo hộ" },
+        { en: "suitcase", vi: "va li" },
+        { en: "hang", vi: "treo" },
+        { en: "surround", vi: "bao vây" },
+        { en: "curtain", vi: "rèm cửa" },
+        { en: "park (v)", vi: "đậu xe" },
+        { en: "vase", vi: "bình hoa" },
+        { en: "plate", vi: "đĩa" },
+        { en: "line up", vi: "xếp hàng" },
+        { en: "ceiling", vi: "trần nhà" },
+        { en: "attach", vi: "đính, gắn" },
+        { en: "arrange", vi: "sắp xếp" },
+        { en: "basket", vi: "túi, giỏ" },
+        { en: "hold", vi: "giữ" },
+        { en: "furniture", vi: "đồ nội thất" },
+        { en: "pointing", vi: "chỉ" },
+        { en: "shelf", vi: "cái kệ" },
+        { en: "cart", vi: "xe đẩy" },
+        { en: "pushing", vi: "đẩy" },
+        { en: "railing", vi: "lan can" },
+        { en: "binoculars", vi: "ống nhòm" },
+        { en: "rest", vi: "nghỉ ngơi" },
+        { en: "cashier", vi: "thu ngân" },
+        { en: "cafeteria", vi: "nhà ăn" },
+        { en: "hand (v)", vi: "đưa" },
+        { en: "hand in", vi: "nộp" },
+        { en: "sleeve", vi: "tay áo" },
+        { en: "hammer", vi: "cây búa" },
+        { en: "nail", vi: "cây đinh" },
+        { en: "roll", vi: "cuộn, lăn" },
+        { en: "gesture", vi: "cử chỉ, ra hiệu" },
+        { en: "file", vi: "hồ sơ" }
+    ]
+};
+
+// Generate unique "all" topic vocabulary
+vocabularySets.all = [];
+const seenEn = new Set();
+[...vocabularySets.topic1, ...vocabularySets.topic2].forEach(w => {
+    if (!seenEn.has(w.en.toLowerCase())) {
+        seenEn.add(w.en.toLowerCase());
+        vocabularySets.all.push(w);
+    }
+});
+
+// Set default active vocabulary (Topic 2 as requested by user's new list)
+let vocabulary = [...vocabularySets.topic2];
 
 // ==================== STATE ====================
 let totalScore = 0;
@@ -74,7 +127,39 @@ function updateScore(pts) {
     setTimeout(() => badge.style.transform = 'scale(1)', 200);
 }
 
-// ==================== NAVIGATION ====================
+function updateSubtitles() {
+    const subtitle = document.querySelector('#wordlist-section .section-subtitle');
+    if (subtitle) {
+        subtitle.textContent = `Tất cả ${vocabulary.length} từ vựng để ôn tập`;
+    }
+}
+
+// ==================== NAVIGATION & TOPIC ====================
+function changeTopic(topicKey) {
+    if (!vocabularySets[topicKey]) return;
+    vocabulary = [...vocabularySets[topicKey]];
+    
+    // Reset/update state
+    flashcardIndex = 0;
+    flashcardDeck = [...vocabulary];
+    
+    // Re-render
+    renderFlashcard();
+    updateSubtitles();
+    
+    const activeBtn = document.querySelector('.nav-btn.active');
+    if (activeBtn) {
+        const mode = activeBtn.dataset.mode;
+        if (mode === 'quiz') initQuiz();
+        if (mode === 'match') initMatch();
+        if (mode === 'wordlist') renderWordList();
+    }
+}
+
+document.getElementById('topic-select').addEventListener('change', (e) => {
+    changeTopic(e.target.value);
+});
+
 document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -151,6 +236,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 renderFlashcard();
+updateSubtitles();
 
 // ==================== QUIZ ====================
 const QUIZ_COUNT = 10;
