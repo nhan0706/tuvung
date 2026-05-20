@@ -30,7 +30,24 @@ const vocabularySets = {
         { en: "boil", vi: "đun sôi" },
         { en: "stove", vi: "lò, bếp" },
         { en: "scenery", vi: "cảnh" },
-        { en: "lean against", vi: "dựa vào" }
+        { en: "lean against", vi: "dựa vào" },
+        // New additions from Trang 1
+        { en: "row", vi: "hàng dài, theo hàng" },
+        { en: "paint", vi: "sơn" },
+        { en: "sweep", vi: "quét" },
+        { en: "fold", vi: "gấp, xếp" },
+        { en: "frame", vi: "khung" },
+        { en: "sign", vi: "biển báo" },
+        { en: "stack", vi: "xếp chồng" },
+        { en: "push / pull", vi: "đẩy / kéo" },
+        { en: "meal", vi: "bữa ăn" },
+        { en: "refrigerator", vi: "tủ lạnh" },
+        { en: "counter", vi: "quầy" },
+        { en: "pot", vi: "nồi, đất" },
+        { en: "race", vi: "cuộc đua" },
+        { en: "athletic field", vi: "sân tập / sân đấu" },
+        { en: "lawn", vi: "bãi cỏ" },
+        { en: "mower", vi: "máy cắt cỏ" }
     ],
     topic2: [
         { en: "board (v)", vi: "lên xuống phương tiện giao thông" },
@@ -68,14 +85,44 @@ const vocabularySets = {
         { en: "nail", vi: "cây đinh" },
         { en: "roll", vi: "cuộn, lăn" },
         { en: "gesture", vi: "cử chỉ, ra hiệu" },
-        { en: "file", vi: "hồ sơ" }
+        { en: "file", vi: "hồ sơ" },
+        // New additions from Trang 2
+        { en: "stock (n)", vi: "hàng hóa / cổ phiếu" },
+        { en: "stock (v)", vi: "chất thêm hàng vào / lên" },
+        { en: "grocery store", vi: "cửa hàng tạp hóa" },
+        { en: "groceries", vi: "hàng tạp hóa" },
+        { en: "tag", vi: "tem giá" },
+        { en: "seat (n)", vi: "chỗ ngồi" },
+        { en: "seat (v)", vi: "xếp chỗ" },
+        { en: "occupy", vi: "chiếm" },
+        { en: "waitress / waiter", vi: "nữ phục vụ / nam phục vụ" },
+        { en: "serve", vi: "phục vụ (serving (n): phần ăn)" },
+        { en: "crosswalk", vi: "vạch qua đường" },
+        { en: "pedestrian", vi: "người đi bộ" },
+        { en: "cross", vi: "băng qua" },
+        { en: "toll gate", vi: "trạm thu phí" }
+    ],
+    topic3: [
+        // New additions from Trang 3
+        { en: "treadmill", vi: "máy chạy bộ" },
+        { en: "machine", vi: "máy" },
+        { en: "place (v)", vi: "đặt" },
+        { en: "wall", vi: "tường" },
+        { en: "trim", vi: "cắt, tỉa" },
+        { en: "row", vi: "hàng" },
+        { en: "cross", vi: "băng qua" },
+        { en: "column", vi: "cột" },
+        { en: "station", vi: "ga / trạm" },
+        { en: "bridge", vi: "cây cầu" },
+        { en: "passenger", vi: "hành khách" },
+        { en: "train track", vi: "đường tàu chạy" }
     ]
 };
 
 // Generate unique "all" topic vocabulary
 vocabularySets.all = [];
 const seenEn = new Set();
-[...vocabularySets.topic1, ...vocabularySets.topic2].forEach(w => {
+[...vocabularySets.topic1, ...vocabularySets.topic2, ...vocabularySets.topic3].forEach(w => {
     if (!seenEn.has(w.en.toLowerCase())) {
         seenEn.add(w.en.toLowerCase());
         vocabularySets.all.push(w);
