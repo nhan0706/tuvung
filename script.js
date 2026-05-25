@@ -116,21 +116,52 @@ const vocabularySets = {
         { en: "bridge", vi: "cây cầu" },
         { en: "passenger", vi: "hành khách" },
         { en: "train track", vi: "đường tàu chạy" }
+    ],
+    topic4: [
+        { en: "cabinet", vi: "tủ" },
+        { en: "staple (v)", vi: "bấm ghim" },
+        { en: "saw (n, v)", vi: "cưa" },
+        { en: "lift", vi: "nâng/nhấc" },
+        { en: "toolbox", vi: "hộp đựng dụng cụ" },
+        { en: "suspend", vi: "treo" },
+        { en: "shade", vi: "bóng mát" },
+        { en: "courtyard", vi: "sân" },
+        { en: "button", vi: "nút" },
+        { en: "gloves", vi: "bao tay" },
+        { en: "lab coat", vi: "áo khoác phòng thí nghiệm" },
+        { en: "hook", vi: "móc treo" },
+        { en: "pick", vi: "nhặt" },
+        { en: "pier", vi: "bến tàu" },
+        { en: "backpack", vi: "ba lô" },
+        { en: "purse", vi: "ví nữ" },
+        { en: "rug", vi: "thảm" },
+        { en: "install", vi: "cài đặt, lắp đặt" },
+        { en: "mop", vi: "lau chùi, lau nhà" },
+        { en: "tear", vi: "xé (quá khứ phân từ: torn)" },
+        { en: "rake", vi: "cào (rác, lá cây)" },
+        { en: "bin", vi: "thùng rác" },
+        { en: "ladder", vi: "cái thang" },
+        { en: "plank", vi: "tấm ván/thanh gỗ" },
+        { en: "rope", vi: "dây thừng" },
+        { en: "pole", vi: "cái cột" },
+        { en: "plug", vi: "cắm dây (điện)" },
+        { en: "cord", vi: "dây cắm/dây điện" },
+        { en: "coffee mug", vi: "cốc cà phê" }
     ]
 };
 
 // Generate unique "all" topic vocabulary
 vocabularySets.all = [];
 const seenEn = new Set();
-[...vocabularySets.topic1, ...vocabularySets.topic2, ...vocabularySets.topic3].forEach(w => {
+[...vocabularySets.topic1, ...vocabularySets.topic2, ...vocabularySets.topic3, ...vocabularySets.topic4].forEach(w => {
     if (!seenEn.has(w.en.toLowerCase())) {
         seenEn.add(w.en.toLowerCase());
         vocabularySets.all.push(w);
     }
 });
 
-// Set default active vocabulary (Topic 2 as requested by user's new list)
-let vocabulary = [...vocabularySets.topic2];
+// Set default active vocabulary (Topic 4 as requested by user's new list)
+let vocabulary = [...vocabularySets.topic4];
 
 // ==================== STATE ====================
 let totalScore = 0;
