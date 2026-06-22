@@ -147,21 +147,45 @@ const vocabularySets = {
         { en: "plug", vi: "cắm dây (điện)" },
         { en: "cord", vi: "dây cắm/dây điện" },
         { en: "coffee mug", vi: "cốc cà phê" }
+    ],
+    topic5: [
+        { en: "fund-raising", vi: "gây quỹ" },
+        { en: "pharmacy", vi: "hiệu thuốc / nhà thuốc" },
+        { en: "take notes at a meeting", vi: "ghi biên bản (ghi chép trong cuộc họp)" },
+        { en: "hire", vi: "thuê / tuyển dụng (mướn người)" },
+        { en: "replace", vi: "thay thế" },
+        { en: "budget", vi: "ngân quỹ / ngân sách" },
+        { en: "leave – left – left", vi: "rời đi; để lại" },
+        { en: "proposal", vi: "đề xuất / bản đề xuất" },
+        { en: "present (v)", vi: "trình bày, thuyết trình, giới thiệu" },
+        { en: "present (n)", vi: "món quà" },
+        { en: "approve", vi: "phê duyệt, chấp thuận" },
+        { en: "approval", vi: "sự phê duyệt, sự chấp thuận" },
+        { en: "repair", vi: "sửa chữa" },
+        { en: "exhibition", vi: "buổi triển lãm / cuộc triển lãm" },
+        { en: "salary", vi: "lương (thường là lương theo tháng)" },
+        { en: "stoplight", vi: "đèn giao thông" },
+        { en: "in charge of", vi: "phụ trách, chịu trách nhiệm về" },
+        { en: "authorize", vi: "cấp quyền, ủy quyền, cho phép" },
+        { en: "elevator", vi: "thang máy" },
+        { en: "advertising agency", vi: "công ty quảng cáo" },
+        { en: "travel agency", vi: "công ty du lịch / đại lý du lịch" },
+        { en: "sample", vi: "mẫu, hàng mẫu" }
     ]
 };
 
 // Generate unique "all" topic vocabulary
 vocabularySets.all = [];
 const seenEn = new Set();
-[...vocabularySets.topic1, ...vocabularySets.topic2, ...vocabularySets.topic3, ...vocabularySets.topic4].forEach(w => {
+[...vocabularySets.topic1, ...vocabularySets.topic2, ...vocabularySets.topic3, ...vocabularySets.topic4, ...vocabularySets.topic5].forEach(w => {
     if (!seenEn.has(w.en.toLowerCase())) {
         seenEn.add(w.en.toLowerCase());
         vocabularySets.all.push(w);
     }
 });
 
-// Set default active vocabulary (Topic 4 as requested by user's new list)
-let vocabulary = [...vocabularySets.topic4];
+// Set default active vocabulary (Topic 5 as requested by user's new list)
+let vocabulary = [...vocabularySets.topic5];
 
 // ==================== STATE ====================
 let totalScore = 0;
